@@ -59,9 +59,11 @@ st.markdown(
         margin: 0;
     }
     .todo-date {
-        color: #000000;
+        color: linear-gradient(180deg, #050606 0%, #152416 100%);
         font-size: 0.85rem;
         margin: 4px 0 18px 0;
+
+        
     }
     div[data-testid="stVerticalBlockBorderWrapper"] {
         background-color: #FFFFFF;
