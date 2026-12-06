@@ -43,13 +43,14 @@ def cancel_edit() -> None:
 st.markdown(
     """
     <style>
-    #MainMenu, header, footer {visibility: show;}
+    #MainMenu, header, footer {visibility: hidden;}
     .stApp {
         background: radial-gradient(circle at center, #1D761C 0%, #152416 45%, #050606 100%);
     }
     .block-container {
         max-width: 420px !important;
         padding-top: 2rem !important;
+        color: #000000
     }
     .todo-title {
         color: #FFFFFF;
