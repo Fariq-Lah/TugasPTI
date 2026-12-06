@@ -161,7 +161,7 @@ else:
         with st.form("add_task_form", clear_on_submit=True, border=False):
             new_text = st.text_input(
                 "Add task",
-                placeholder="Drop",
+                placeholder="Your Game Plan Here",
                 label_visibility="collapsed",
             )
             _, btn_col = st.columns([3, 1])
