@@ -79,7 +79,7 @@ st.markdown(
     }
     div[data-testid="stFormSubmitButton"] button,
     button[kind="primary"] {
-        background-color: #152416 !important;
+        background-color: #1D761C !important;
         color: #FFFFFF !important;
         border: none !important;
         border-radius: 6px !important;
