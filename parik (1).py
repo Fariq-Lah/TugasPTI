@@ -102,7 +102,7 @@ st.markdown(
         padding-top: 6px;
     }
     .task-done {
-        color: #B5B9C7;
+        color: #1D761C;
         font-size: 1rem;
         text-decoration: line-through;
         padding-top: 6px;
