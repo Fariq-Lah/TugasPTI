@@ -45,7 +45,7 @@ st.markdown(
     <style>
     #MainMenu, header, footer {visibility: hidden;}
     .stApp {
-        background: background: background: linear-gradient(135deg, #152416 0%, #050606 55%, #78461B 100%);
+        background: linear-gradient(135deg, #152416 0%, #050606 55%, #78461B 100%);
     }
     .block-container {
         max-width: 420px !important;
