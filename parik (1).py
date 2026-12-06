@@ -21,15 +21,6 @@ if "edit_id" not in st.session_state:
     st.session_state.edit_id = None
 
 
-def add_task() -> None:
-    text = st.session_state.get("new_task", "").strip()
-    if text:
-        new_item = {"id": st.session_state.next_id, "text": text, "done": False}
-        st.session_state.tasks.insert(0, new_item)
-        st.session_state.next_id += 1
-        st.session_state.new_task = ""
-
-
 def toggle_task(tid: int) -> None:
     for item in st.session_state.tasks:
         if item["id"] == tid:
@@ -48,16 +39,6 @@ def start_edit(tid: int) -> None:
 
 
 def cancel_edit() -> None:
-    st.session_state.edit_id = None
-
-
-def save_edit(tid: int) -> None:
-    updated = st.session_state.get(f"edit_box_{tid}", "").strip()
-    if updated:
-        for item in st.session_state.tasks:
-            if item["id"] == tid:
-                item["text"] = updated
-                break
     st.session_state.edit_id = None
 
 
@@ -98,6 +79,7 @@ st.markdown(
         border: 1px solid #D2D6E2 !important;
         border-radius: 6px !important;
     }
+    div[data-testid="stFormSubmitButton"] button,
     button[kind="primary"] {
         background-color: #606EE2 !important;
         color: #FFFFFF !important;
@@ -105,7 +87,12 @@ st.markdown(
         border-radius: 6px !important;
         font-weight: 600 !important;
     }
-    button[kind="secondary"] {
+    div[data-testid="stFormSubmitButton"] button:hover,
+    button[kind="primary"]:hover {
+        background-color: #4F5DD1 !important;
+        color: #FFFFFF !important;
+    }
+    button[kind="secondary"]:not([data-testid="stBaseButton-secondaryFormSubmit"]) {
         background: transparent !important;
         border: none !important;
         box-shadow: none !important;
@@ -150,21 +137,22 @@ if st.session_state.edit_id is not None:
     st.markdown(f'<div class="todo-date">{date_str}</div>', unsafe_allow_html=True)
 
     with st.container(border=True):
-        st.text_input(
-            "Edit task",
-            value=current["text"],
-            key=f"edit_box_{current['id']}",
-            label_visibility="collapsed",
-        )
-        _, btn_col = st.columns([3, 1])
-        with btn_col:
-            st.button(
-                "Edit",
-                type="primary",
-                use_container_width=True,
-                on_click=save_edit,
-                args=(current["id"],),
+        with st.form("edit_task_form", border=False):
+            updated_text = st.text_input(
+                "Edit task",
+                value=current["text"],
+                label_visibility="collapsed",
             )
+            _, btn_col = st.columns([3, 1])
+            with btn_col:
+                submitted = st.form_submit_button("Edit", use_container_width=True)
+
+            if submitted:
+                cleaned = updated_text.strip()
+                if cleaned:
+                    current["text"] = cleaned
+                st.session_state.edit_id = None
+                st.rerun()
 
 # Screen 1: Main To-Do List View
 else:
@@ -172,21 +160,27 @@ else:
     st.markdown(f'<div class="todo-date">{date_str}</div>', unsafe_allow_html=True)
 
     with st.container(border=True):
-        st.text_input(
-            "Add task",
-            placeholder="Add task",
-            key="new_task",
-            label_visibility="collapsed",
-            on_change=add_task,
-        )
-        _, btn_col = st.columns([3, 1])
-        with btn_col:
-            st.button(
-                "Add",
-                type="primary",
-                use_container_width=True,
-                on_click=add_task,
+        with st.form("add_task_form", clear_on_submit=True, border=False):
+            new_text = st.text_input(
+                "Add task",
+                placeholder="Add task",
+                label_visibility="collapsed",
             )
+            _, btn_col = st.columns([3, 1])
+            with btn_col:
+                submitted = st.form_submit_button("Add", use_container_width=True)
+
+            if submitted and new_text.strip():
+                st.session_state.tasks.insert(
+                    0,
+                    {
+                        "id": st.session_state.next_id,
+                        "text": new_text.strip(),
+                        "done": False,
+                    },
+                )
+                st.session_state.next_id += 1
+                st.rerun()
 
     if not tasks_list:
         st.markdown(
