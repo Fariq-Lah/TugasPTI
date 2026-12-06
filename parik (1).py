@@ -1,7 +1,7 @@
 from datetime import datetime
 import streamlit as st
 
-st.set_page_config(page_title="To Do List", page_icon="☀️", layout="centered")
+st.set_page_config(page_title="To Do List", page_icon="📝", layout="centered")
 
 # Initialize state
 if "tasks" not in st.session_state:
@@ -154,14 +154,14 @@ if st.session_state.edit_id is not None:
 
 # Screen 1: Main To-Do List View
 else:
-    st.markdown('<div class="todo-title">☀️ To Do List</div>', unsafe_allow_html=True)
+    st.markdown('<div class="todo-title">📝 To Do List</div>', unsafe_allow_html=True)
     st.markdown(f'<div class="todo-date">{date_str}</div>', unsafe_allow_html=True)
 
     with st.container(border=True):
         with st.form("add_task_form", clear_on_submit=True, border=False):
             new_text = st.text_input(
                 "Add task",
-                placeholder="Add task",
+                placeholder="Drop",
                 label_visibility="collapsed",
             )
             _, btn_col = st.columns([3, 1])
