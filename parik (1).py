@@ -6,12 +6,9 @@ st.set_page_config(page_title="To Do List", page_icon="☀️", layout="centered
 # Initialize state
 if "tasks" not in st.session_state:
     st.session_state.tasks = [
-        {"id": 1, "text": "istirahat", "done": False},
-        {"id": 2, "text": "kerja", "done": False},
-        {"id": 3, "text": "sarapan", "done": False},
-        {"id": 4, "text": "mandi", "done": True},
-        {"id": 5, "text": "olahraga", "done": True},
-        {"id": 6, "text": "bangun tidur", "done": True},
+        {"id": 1, "text": "Avengers: Infinity War", "done": False},
+        {"id": 2, "text": "Avengers: End Game", "done": False},
+        {"id": 3, "text": "Avengers: Doomsday", "done": False},
     ]
 
 if "next_id" not in st.session_state:
