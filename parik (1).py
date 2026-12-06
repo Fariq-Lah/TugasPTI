@@ -43,7 +43,7 @@ def cancel_edit() -> None:
 st.markdown(
     """
     <style>
-    #MainMenu, header, footer {visibility: hidden;}
+    #MainMenu, header, footer {visibility: show;}
     .stApp {
         background: radial-gradient(circle at center, #1D761C 0%, #152416 45%, #050606 100%);
     }
