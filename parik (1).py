@@ -96,7 +96,7 @@ st.markdown(
         padding: 2px 6px !important;
     }
     .task-active {
-        color: #333745;
+        color: #FFFFFF;
         font-size: 1rem;
         padding-top: 6px;
     }
