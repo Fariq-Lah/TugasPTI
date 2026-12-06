@@ -6,9 +6,9 @@ st.set_page_config(page_title="To Do List", page_icon="☀️", layout="centered
 # Initialize state
 if "tasks" not in st.session_state:
     st.session_state.tasks = [
-        {"id": 1, "text": "Avengers: Infinity War", "done": False},
+        {"id": 1, "text": "Avengers: Doomsday", "done": False},
         {"id": 2, "text": "Avengers: End Game", "done": False},
-        {"id": 3, "text": "Avengers: Doomsday", "done": False},
+        {"id": 3, "text": "Avengers: Infinity War", "done": False},
     ]
 
 if "next_id" not in st.session_state:
