@@ -73,7 +73,7 @@ st.markdown(
     }
     div[data-testid="stTextInput"] input {
         background-color: #000000 !important;
-        color: #000000 !important;
+        color: #FFFFFF !important;
         border: 1px solid #D2D6E2 !important;
         border-radius: 6px !important;
     }
