@@ -59,7 +59,7 @@ st.markdown(
         margin: 0;
     }
     .todo-date {
-        color: #050606;
+        color: #FFFFFF;
         font-size: 0.85rem;
         margin: 4px 0 18px 0;
     }
