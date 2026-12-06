@@ -50,10 +50,9 @@ st.markdown(
     .block-container {
         max-width: 420px !important;
         padding-top: 2rem !important;
-        color: #000000
     }
     .todo-title {
-        color: #FFFFFF;
+        color: #000000;
         font-size: 1.55rem;
         font-weight: 700;
         margin: 0;
